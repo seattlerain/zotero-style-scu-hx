@@ -1,3 +1,4 @@
+import { delay } from "./zCompat";
 import { config } from "../../package.json";
 import AddonItem from "./item";
 import Progress from "./progress";
@@ -115,7 +116,7 @@ export default class Views {
    */
   public async renderTitleColumn() {
     // 防止与其他插件冲突
-    await Zotero.Promise.delay(1000)
+    await delay(1000)
     ztoolkit.log("renderTitleColumn")
     if (!Zotero.Prefs.get(`${config.addonRef}.function.titleColumn.enable`) as boolean) { return }
     const key = "title"
@@ -2241,7 +2242,7 @@ export default class Views {
             } catch { }
             progress.style.width = `${i / ids.length * 100}%`
             prompt.inputNode.value = `[Pending] ${i}/${ids.length}`
-            await Zotero.Promise.delay(10)
+            await delay(10)
           }
           prompt.inputNode.value = ""
           // @ts-ignore
@@ -3036,7 +3037,7 @@ export default class Views {
     }
     const p = "#zotero-items-tree .virtualized-table-body"
     while (!document.querySelector(p)) {
-      await Zotero.Promise.delay(10)
+      await delay(10)
     }
     
     const table = document.querySelector(p)
@@ -3175,7 +3176,7 @@ export default class Views {
     if (!Zotero.Prefs.get(`${config.addonRef}.function.Tags.enable`) as boolean) { return }
     // 等待加载
     while (!ZoteroPane.tagSelector) {
-      await Zotero.Promise.delay(100)
+      await delay(100)
     }
     const tagsUI = new Tags();
     this.tagsUI = tagsUI;

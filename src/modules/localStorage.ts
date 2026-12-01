@@ -1,11 +1,12 @@
+import { defer } from "./zCompat";
 import { config } from "../../package.json";
 
 class LocalStorage {
   public filename!: string;
   public cache: any;
-  public lock: _ZoteroPromiseObject;
+  public lock: { promise: Promise<void>; resolve: () => void; reject: (e?: any) => void };
   constructor(filename: string) {
-    this.lock = Zotero.Promise.defer()
+    this.lock = defer()
     this.init(filename)
   }
 

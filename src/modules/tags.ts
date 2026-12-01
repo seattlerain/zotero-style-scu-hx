@@ -1,3 +1,4 @@
+import { delay, coroutine } from "./zCompat";
 import { config } from "../../package.json";
 var ColorRNA = require('color-rna');
 
@@ -183,7 +184,7 @@ export class Tags {
      * https://github.com/zotero/zotero/blob/2f0d41c0cb9ea47cce03ea51bf8ac718dbe44b15/chrome/content/zotero/xpcom/collectionTreeRow.js#L321
      */
     // @ts-ignore
-    Zotero.CollectionTreeRow.prototype.getSearchObject = Zotero.Promise.coroutine(function* () {
+    Zotero.CollectionTreeRow.prototype.getSearchObject = coroutine(function* () {
       if (Zotero.CollectionTreeCache.lastTreeRow && Zotero.CollectionTreeCache.lastTreeRow.id !== this.id) {
         Zotero.CollectionTreeCache.clear();
       }
@@ -777,7 +778,7 @@ export class Tags {
                     const e = nodes[i] as any
                     if ((that.state[e.key] ??= {}).collapse == _isAllCollapse) {
                       e.click()
-                      await Zotero.Promise.delay(10)
+                      await delay(10)
                       if (_isAllCollapse) {
                         window.setTimeout(() => {
                           toggle(e.tree)

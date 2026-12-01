@@ -1,8 +1,21 @@
 import { BasicTool } from "zotero-plugin-toolkit/dist/basic";
 import Addon from "./addon";
 import { config } from "../package.json";
+import { delay as compatDelay, defer as compatDefer, coroutine as compatCoroutine } from "./modules/zCompat";
 
 const basicTool = new BasicTool();
+
+// Zotero 8+ 移除了 Zotero.Promise；注入 polyfill 以兼容依赖库中的旧调用
+{
+  const Z = basicTool.getGlobal("Zotero");
+  if (Z && !Z.Promise) {
+    Z.Promise = {
+      delay: compatDelay,
+      defer: compatDefer,
+      coroutine: compatCoroutine,
+    } as any;
+  }
+}
 
 if (!basicTool.getGlobal("Zotero")[config.addonInstance]) {
   // Set global variables

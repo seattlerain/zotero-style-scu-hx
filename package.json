@@ -1,14 +1,14 @@
 {
   "name": "zotero-style",
-  "version": "2.6.7",
+  "version": "2.6.8",
   "description": "A Zotero plugin for creating a personal Zotero Style.",
   "config": {
-    "addonName": "Zotero Style",
-    "addonID": "zoterostyle@polygon.org",
+    "addonName": "Zotero Style (SCU-HX)",
+    "addonID": "zotero-style-scu-hx@seattlerain.github.io",
     "addonInstance": "ZoteroStyle",
     "addonRef": "zoterostyle",
     "releasepage": "https://github.com/MuiseDestiny/zotero-style/releases/latest/download/zotero-style.xpi",
-    "updaterdf": "https://raw.githubusercontent.com/MuiseDestiny/zotero-style/bootstrap/update.json"
+    "updaterdf": "https://raw.githubusercontent.com/seattlerain/zotero-style-scu-hx/main/update.json"
   },
   "main": "src/index.ts",
   "scripts": {

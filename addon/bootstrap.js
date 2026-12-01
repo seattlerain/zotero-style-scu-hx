@@ -20,7 +20,11 @@ async function waitForZotero() {
     await Zotero.initializationPromise;
   }
 
-  var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+  // Zotero 8+/Firefox 140: Services is a global; Services.jsm no longer exists.
+  // Fall back to importing ServicesESM only for older runtimes.
+  if (typeof Services === "undefined") {
+    var { Services } = ChromeUtils.importESModule("resource://gre/modules/Services.sys.mjs");
+  }
   var windows = Services.wm.getEnumerator("navigator:browser");
   var found = false;
   while (windows.hasMoreElements()) {

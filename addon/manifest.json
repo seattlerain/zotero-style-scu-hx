@@ -4,8 +4,9 @@
   "version": "__buildVersion__",
   "description": "__description__",
   "author": "__author__",
+  "homepage_url": "https://github.com/seattlerain/zotero-style-scu-hx",
   "icons": {
-    "48": "chrome/content/icons/favicon@0.5x.png",
+    "48": "chrome/content/icons/favicon@32x32.png",
     "96": "chrome/content/icons/favicon.png"
   },
   "applications": {
@@ -13,7 +14,7 @@
       "id": "__addonID__",
       "update_url": "__updaterdf__",
       "strict_min_version": "6.999",
-      "strict_max_version": "10.*"
+      "strict_max_version": "10.9.9"
     }
   }
 }

@@ -32,7 +32,9 @@ Download `zotero-style-scu-hx.xpi` from [Releases](https://github.com/seattlerai
 2. Click the gear icon (upper-right) → Install Plugin From File.
 3. Select the `.xpi` and restart Zotero.
 
-> This plugin replaces the upstream zotero-style. **This is a fork and will not receive upstream updates.**
+> **Since v2.6.8 the add-on ID is `zotero-style-scu-hx@seattlerain.github.io`**, so it coexists with the upstream `zoterostyle@polygon.org` instead of replacing it.  
+> The old ID could be reported as "Disabled by Zotero" on some Zotero 10 installs; the new ID enables normally.  
+> Uninstall any older build first. This is a fork and will not receive upstream updates.
 
 ## Usage
 

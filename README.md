@@ -34,7 +34,9 @@
 2. 点击右上角齿轮 → 「从文件安装插件」
 3. 选中下载的 `.xpi` 文件，重启 Zotero
 
-> 如果你之前安装过原版 zotero-style，本插件会覆盖它。**注意：这是一个 fork，不会收到官方更新。**
+> **v2.6.8 起插件 ID 改为 `zotero-style-scu-hx@seattlerain.github.io`**，与原版 `zoterostyle@polygon.org` 并存，不会互相覆盖。  
+> 原 ID 在部分 Zotero 10 环境下会被标记为 “Disabled by Zotero”，换用新 ID 后可正常启用。  
+> 如果你之前装过旧版本，请先在「工具 → 插件」中卸载旧插件，再安装新版本。这是一个 fork，不会收到官方更新。
 
 ## 使用
 

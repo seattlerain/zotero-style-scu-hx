@@ -1,25 +1,74 @@
-# <img src="addon/chrome/content/icons/favicon.png" width="32" height="32" alt="" align="absmiddle"> Ethereal Style
+# <img src="addon/chrome/content/icons/favicon.png" width="32" height="32" alt="" align="absmiddle"> Ethereal Style (SCU / West China ranking fork)
 
 [中文 README](README.md)
 
 > Enjoy reading your papers!
 
-[![Using Zotero Plugin Template](https://img.shields.io/badge/Using-Zotero%20Plugin%20Template-blue?style=flat-round&logo=github)](https://github.com/windingwind/zotero-plugin-template)
-[![Latest release](https://img.shields.io/github/v/release/MuiseDestiny/zotero-style)](https://github.com/MuiseDestiny/zotero-style/releases)
-![Release Date](https://img.shields.io/github/release-date/MuiseDestiny/zotero-style?color=9cf)
-[![License](https://img.shields.io/github/license/MuiseDestiny/zotero-style)](LICENSE)
-![Downloads latest release](https://img.shields.io/github/downloads/MuiseDestiny/zotero-style/latest/total?color=yellow)
-[![Zotero 中文社区 · 已收录](docs/assets/zotero-chinese-listed.svg)](https://zotero-chinese.com/plugins/)
+This is a fork of [MuiseDestiny/zotero-style](https://github.com/MuiseDestiny/zotero-style) with two journal ranking systems embedded: **Sichuan University (SCU)** and **West China Hospital, Sichuan University**. The new rankings work without an easyScholar secret key.
 
-Ethereal Style is a Zotero plugin for literature management and enhanced reading, helping you visualize reading progress, organize papers and tags, and improve your PDF reading and workspace experience.
+## What's different
 
-## Documentation
+| | Upstream | This fork |
+|---|---|---|
+| Ranking source | easyScholar online API only (secretKey required) | **Embedded local tables first**, easyScholar as optional fallback |
+| New fields | — | `scu` (Sichuan University), `hxu` (West China Hospital) |
+| secretKey needed | Yes, or Publication Tags is empty | **No** for scu / hxu |
+| Matching | Journal title | **ISSN → eISSN → normalized title** |
 
-See the [documentation](https://plugins.muisedestiny.xyz/docs/style) for usage. **Pro features** require [purchase](https://plugins.muisedestiny.xyz/) and [activation](https://plugins.muisedestiny.xyz/guide).
+Existing fields (sci, sciif, ccf, …) still work: add your easyScholar secretKey and the plugin falls back to the online API for anything the local tables don't cover.
 
-## Installation & updates
+## New fields
 
-1. [Download the plugin](https://gitee.com/MuiseDestiny/plugins/raw/master/zotero-style.xpi) and save the `.xpi` file.
-2. In Zotero, open Tools → Plugins, click the gear icon in the upper-right corner, and choose Install Plugin From File. Select the downloaded file.
+- **`scu`** — Sichuan University journal classification (2021), grades `A / A- / B / C / D / E`, 4376 journals. Shown as `SCU A`, `SCU B`, etc.
+- **`hxu`** — "High-quality Scientific Journals, HX Classification Scheme (2022)" from West China Hospital, grades `HXA`–`HXE`, 9646 journals. Shown as `HX A`, `HX B`, etc.
 
-After installation, **check for updates** in the upper-right corner of Zotero Settings → Style.
+> Some journals appear at multiple grades in the West China table because they are ranked per discipline. This fork keeps the **highest grade per ISSN**.
+
+## Installation
+
+Download `zotero-style-scu-hx.xpi` from [Releases](https://github.com/seattlerain/zotero-style-scu-hx/releases):
+
+1. In Zotero, open Tools → Plugins.
+2. Click the gear icon (upper-right) → Install Plugin From File.
+3. Select the `.xpi` and restart Zotero.
+
+> This plugin replaces the upstream zotero-style. **This is a fork and will not receive upstream updates.**
+
+## Usage
+
+1. In Zotero, enable the **Publication Tags** column via View → Columns.
+2. Rankings match automatically using: item `ISSN` → `eISSN:` in the Extra field → normalized publication title.
+3. For unmatched items: select papers → right-click → Style → Update Publication Tags.
+
+**Color tiers** (configurable `rankColors`, 6 tiers): 1 = A/HXA (red), 2 = A-/HXB, 3 = B/HXC, 4 = C/HXD, 5 = D/HXE, 6 = E (purple).
+
+**Column settings**: right-click the Publication Tags column header → Column Settings. Defaults already include `scu, hxu` in Fields, 6 colors, and `scu, hxu, sci, -sciif` in Sort By.
+
+> Upgrading from an older install: if `scu`/`hxu` are missing from Fields, add them manually or reset the column to defaults.
+
+## Build from source
+
+```bash
+git clone https://github.com/seattlerain/zotero-style-scu-hx.git
+cd zotero-style-scu-hx
+npm install
+npm run build-prod
+```
+
+Output: `builds/zotero-style.xpi`.
+
+## Data pipeline
+
+The two JSON files in `addon/chrome/content/data/` were extracted from PDFs:
+
+1. `workbuddy-pdf` converts the PDF to Markdown.
+2. `data/parse_ranks.py` extracts title / ISSN / grade.
+3. `data/build_plugin_data.py` builds ISSN / eISSN / title indexes, deduplicating by highest grade.
+4. `src/modules/localRanks.ts` imports the JSON so it is bundled into the plugin — no runtime file reads.
+
+## Credits
+
+- Upstream plugin [MuiseDestiny/zotero-style](https://github.com/MuiseDestiny/zotero-style) (AGPL-3.0).
+- Ranking data: Sichuan University and West China Hospital official classification documents.
+
+Licensed under AGPL-3.0.

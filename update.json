@@ -3,8 +3,8 @@
     "zotero-style-scu-hx@seattlerain.github.io": {
       "updates": [
         {
-          "version": "2.6.8",
-          "update_link": "https://github.com/MuiseDestiny/zotero-style/releases/latest/download/zotero-style.xpi",
+          "version": "6.0.8-scu-hx",
+          "update_link": "https://github.com/seattlerain/zotero-style-scu-hx/releases/download/v6.0.8-scu-hx-2024/zotero-style-scu-hx.xpi",
           "applications": {
             "gecko": {
               "strict_min_version": "60.0"
@@ -12,11 +12,12 @@
           }
         },
         {
-          "version": "2.6.8",
-          "update_link": "https://github.com/MuiseDestiny/zotero-style/releases/latest/download/zotero-style.xpi",
+          "version": "6.0.8-scu-hx",
+          "update_link": "https://github.com/seattlerain/zotero-style-scu-hx/releases/download/v6.0.8-scu-hx-2024/zotero-style-scu-hx.xpi",
           "applications": {
             "zotero": {
-              "strict_min_version": "6.999"
+              "strict_min_version": "6.999",
+              "strict_max_version": "10.*"
             }
           }
         }

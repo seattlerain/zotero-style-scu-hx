@@ -1,13 +1,13 @@
 {
   "name": "zotero-style",
-  "version": "2.6.8",
-  "description": "A Zotero plugin for creating a personal Zotero Style.",
+  "version": "6.0.8-scu-hx",
+  "description": "Zotero Style fork with Sichuan University (2021) and West China Hospital (2024, 6-tier HX) journal rankings; Zotero 10 compatible.",
   "config": {
-    "addonName": "Zotero Style (SCU-HX)",
+    "addonName": "Ethereal Style (SCU-HX)",
     "addonID": "zotero-style-scu-hx@seattlerain.github.io",
     "addonInstance": "ZoteroStyle",
     "addonRef": "zoterostyle",
-    "releasepage": "https://github.com/MuiseDestiny/zotero-style/releases/latest/download/zotero-style.xpi",
+    "releasepage": "https://github.com/seattlerain/zotero-style-scu-hx/releases/download/v6.0.8-scu-hx-2024/zotero-style-scu-hx.xpi",
     "updaterdf": "https://raw.githubusercontent.com/seattlerain/zotero-style-scu-hx/main/update.json"
   },
   "main": "src/index.ts",
@@ -29,14 +29,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MuiseDestiny/zotero-style.git"
+    "url": "git+https://github.com/seattlerain/zotero-style-scu-hx.git"
   },
   "author": "Polygon",
   "license": "AGPL-3.0-or-later",
   "bugs": {
-    "url": "https://github.com/MuiseDestiny/zotero-style/issues"
+    "url": "https://github.com/seattlerain/zotero-style-scu-hx/issues"
   },
-  "homepage": "",
+  "homepage": "https://github.com/seattlerain/zotero-style-scu-hx",
   "dependencies": {
     "@authing/native-js-ui-components": "^4.3.10",
     "3d-force-graph": "^1.71.1",

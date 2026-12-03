@@ -2,7 +2,8 @@
 
 [中文 README](README.md)
 
-> Enjoy reading your papers!
+> **Latest: [v6.0.8-scu-hx-2024](https://github.com/seattlerain/zotero-style-scu-hx/releases/tag/v6.0.8-scu-hx-2024)** — West China 2024 scheme (6 tiers), official JIF, Zotero 10 compatible.
+> Releases up to `v2.6.8-scu-hx` ship the older 2022 West China table. Do not use them.
 
 This is a fork of [MuiseDestiny/zotero-style](https://github.com/MuiseDestiny/zotero-style) with two journal ranking systems embedded: **Sichuan University (SCU)** and **West China Hospital, Sichuan University**. The new rankings work without an easyScholar secret key.
 
@@ -13,60 +14,107 @@ This is a fork of [MuiseDestiny/zotero-style](https://github.com/MuiseDestiny/zo
 | Ranking source | easyScholar online API only (secretKey required) | **Embedded local tables first**, easyScholar as optional fallback |
 | New fields | — | `scu` (Sichuan University), `hxu` (West China Hospital) |
 | secretKey needed | Yes, or Publication Tags is empty | **No** for scu / hxu |
-| Matching | Journal title | **ISSN → eISSN → normalized title** |
+| Matching | Journal title | **ISSN / eISSN → normalized title → journal abbreviation** |
+| Zotero 10 | Startup errors, misaligned columns | Fixed by 17 compatibility patches |
 
 Existing fields (sci, sciif, ccf, …) still work: add your easyScholar secretKey and the plugin falls back to the online API for anything the local tables don't cover.
 
 ## New fields
 
-- **`scu`** — Sichuan University journal classification (2021), grades `A / A- / B / C / D / E`, 4376 journals. Shown as `SCU A`, `SCU B`, etc.
-- **`hxu`** — "High-quality Scientific Journals, HX Classification Scheme (2022)" from West China Hospital, grades `HXA`–`HXE`, 9646 journals. Shown as `HX A`, `HX B`, etc.
+- **`scu`** — Sichuan University journal classification (2021), 6 tiers `A / A- / B / C / D / E`, 4376 journals. Shown as `川大 A`, `川大 A-`, …
+- **`hxu`** — "High-quality Scientific Journals, HX Classification Scheme (**2024**)" from West China Hospital, 6 tiers **`HXA / HXA- / HXB / HXC / HXD / HXE`**, parsed from 15,073 table rows. Shown as `华西 A`, `华西 A-`, …
 
-> Some journals appear at multiple grades in the West China table because they are ranked per discipline. This fork keeps the **highest grade per ISSN**.
+> - 175 rows printed as `hxa−` in the source are kept as a **separate `HXA-` tier**;
+>   plain `HXA` covers only 7 rows (CELL / LANCET / NEJM / JAMA / NATURE / SCIENCE).
+> - The source lists journals per discipline, so a title can appear at several grades;
+>   this fork keeps the **highest grade** using the 6-tier order.
+> - Journal abbreviations are merged into the title index and eISSN aliases into the ISSN index
+>   (Zotero often stores an eISSN in the ISSN field, e.g. `Viruses` = `1999-4915`).
+
+Data sources (PDFs provided by the maintainer):
+- `2021年四川大学期刊分级 附件5 目录(1).pdf`
+- `HX分级方案（2024版）.pdf` (since v6.0.8-scu-hx-2024, replacing `2022华西.pdf`)
+
+## Impact factor
+
+The dedicated **Impact Factor** column shows **official JIF only** (`sciif` from Clarivate JCR / easyScholar).
+Journals without an official value are left blank — CWTS IPP, OpenAlex 2-year mean citedness and
+similar substitutes are **never** shown as JIF. All `IPP25` substitute badges were removed from
+Publication Tags as well.
+
+> JCR / IF data is protected by copyright and licensing. Obtain official JIF via an
+> institutional subscription (campus network / CARSI JCR export) or the easyScholar API;
+> do not scrape aggregator sites.
 
 ## Installation
 
-Download `zotero-style-scu-hx.xpi` from [Releases](https://github.com/seattlerain/zotero-style-scu-hx/releases):
+Download the latest `zotero-style-scu-hx.xpi` from [Releases](https://github.com/seattlerain/zotero-style-scu-hx/releases):
 
 1. In Zotero, open Tools → Plugins.
 2. Click the gear icon (upper-right) → Install Plugin From File.
 3. Select the `.xpi` and restart Zotero.
 
-> **Since v2.6.8 the add-on ID is `zotero-style-scu-hx@seattlerain.github.io`**, so it coexists with the upstream `zoterostyle@polygon.org` instead of replacing it.  
-> The old ID could be reported as "Disabled by Zotero" on some Zotero 10 installs; the new ID enables normally.  
-> Uninstall any older build first. This is a fork and will not receive upstream updates.
+> The add-on ID is `zotero-style-scu-hx@seattlerain.github.io`, so it coexists with the upstream
+> `zoterostyle@polygon.org` instead of replacing it. Upgrading in place is fine — no need to
+> uninstall first, and your column layout is preserved. This is a fork and will not receive
+> upstream updates.
 
 ## Usage
 
-1. In Zotero, enable the **Publication Tags** column via View → Columns.
-2. Rankings match automatically using: item `ISSN` → `eISSN:` in the Extra field → normalized publication title.
+1. Enable the **Publication Tags** column via View → Columns. The separate **Impact Factor**
+   column is optional.
+2. Rankings match automatically using: item `ISSN` (incl. eISSN aliases) → `eISSN:` in Extra
+   → normalized publication title / journal abbreviation.
 3. For unmatched items: select papers → right-click → Style → Update Publication Tags.
 
-**Color tiers** (configurable `rankColors`, 6 tiers): 1 = A/HXA (red), 2 = A-/HXB, 3 = B/HXC, 4 = C/HXD, 5 = D/HXE, 6 = E (purple).
+**Color tiers** (West China uses its own 6-tier palette since the 2024 scheme; SCU is unaffected):
 
-**Column settings**: right-click the Publication Tags column header → Column Settings. Defaults already include `scu, hxu` in Fields, 6 colors, and `scu, hxu, sci, -sciif` in Sort By.
+| Tier | SCU | Color | West China | Color |
+|---|---|---|---|---|
+| 1 | A | `#EE0000` | HXA | `#EE0000` |
+| 2 | A- | `#2F998C` | **HXA-** | `#E91E63` |
+| 3 | B | `#D2A500` | HXB | `#2F998C` |
+| 4 | C | `#DA6D00` | HXC | `#D2A500` |
+| 5 | D | `#007BF6` | HXD | `#DA6D00` |
+| 6 | E | `#8E44AD` | HXE | `#007BF6` |
 
-> Upgrading from an older install: if `scu`/`hxu` are missing from Fields, add them manually or reset the column to defaults.
+**Column settings**: right-click the Publication Tags header → Column Settings.
+Defaults are `scu, hxu, sciif` in Fields and `scu, hxu, sci, -sciif` in Sort By.
 
-## Build from source
+## Build from source (important)
+
+`src/` on `main` is the 2.6.8-era TypeScript source inherited from upstream.
+**The released `.xpi` is NOT produced by `npm run build` from that source.** The current build
+starts from the official 6.0.8 release bundle and applies text patches.
+
+Run the commands below **from the extracted Release reproduction package**
+(the scripts and data live there, not on the `main` branch):
 
 ```bash
-git clone https://github.com/seattlerain/zotero-style-scu-hx.git
-cd zotero-style-scu-hx
-npm install
-npm run build-prod
+python3 scripts/fix_zotero10_compat.py <official-6.0.8.xpi> zotero-style-scu-hx.xpi
+python3 scripts/install_zotero_style_scu_hx.py --keep-columns
 ```
 
-Output: `builds/zotero-style.xpi`.
+The latest Release ships `zotero-style-scu-hx-2024-repro.zip` with all patch/build scripts,
+the 2024/2021/IF data, parsing scripts and `README-RELEASE.md`. It contains **no credentials**;
+scripts that use the Zotero local API need your own `SID` / `KEY`.
 
 ## Data pipeline
 
-The two JSON files in `addon/chrome/content/data/` were extracted from PDFs:
+1. `workbuddy-pdf -f md-plain` converts the 2024 PDF into 6-column Markdown tables
+   (`Journal | Abbrev | ISSN | eISSN | Field | Grade`; only pages 1–582 of 1116 contain tables).
+2. `data/parse_hx_2024.py` parses 15,073 rows, normalizes the 6 tiers and deduplicates by highest grade.
+3. Compact indexes `byIssn / byEissn / byName / byAbbrev` are produced.
+4. Patch 15 inlines them into the bundle's `hx_ranks_default`; Patch 16/17 make `hxu()`
+   and the renderer understand all 6 tiers.
 
-1. `workbuddy-pdf` converts the PDF to Markdown.
-2. `data/parse_ranks.py` extracts title / ISSN / grade.
-3. `data/build_plugin_data.py` builds ISSN / eISSN / title indexes, deduplicating by highest grade.
-4. `src/modules/localRanks.ts` imports the JSON so it is bundled into the plugin — no runtime file reads.
+## Zotero 10 compatibility
+
+17 idempotent text patches fix: missing `Zotero.Promise.coroutine/defer/delay`, removed
+`Zotero.CollectionTreeCache` / `window.OS.File`, the need for an ASCII-only column `dataKey`,
+and the **root cause of header/content misalignment** — the `<span>` returned by
+`renderCellHook` must carry `cell ${column.className}` or it never gets the
+`.dataKey-treeID {flex-basis}` width rule.
 
 ## Credits
 
